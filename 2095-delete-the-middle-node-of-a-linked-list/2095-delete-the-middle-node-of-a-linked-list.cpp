@@ -21,9 +21,9 @@ public:
             slow = slow->next;
         }
 
-        ListNode* del = slow;
+       
         prev->next = slow->next;
-        delete del;
+     
 
         return head;
     }
