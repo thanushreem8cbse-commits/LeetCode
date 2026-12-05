@@ -11,22 +11,32 @@
 class Solution {
 public:
     bool isPalindrome(ListNode* head) {
-        stack<int>st;
-        ListNode *temp=head;
-        while(temp)
-        {
-            st.push(temp->val);
-            temp=temp->next;
+        if (head==nullptr || head->next==nullptr) return true;
+        ListNode *fast=head,*slow=head;
+        while(fast!=nullptr && fast->next!=nullptr)
+        {   
+            slow=slow->next;
+            fast=fast->next->next;  
         }
-        temp=head;
-        while(temp)
+        ListNode *prev=nullptr;
+        if (fast) slow=slow->next;
+        while(slow)
         {
-            if (temp->val!=st.top())
+            ListNode *nxt=slow->next;
+            slow->next=prev;
+            prev=slow;
+            slow=nxt;
+        }
+        ListNode *temp=head;
+    
+        while(prev)
+        {
+            if(temp->val!=prev->val)
             {
                 return false;
             }
-            st.pop();
             temp=temp->next;
+            prev=prev->next;
         }
         return true;
     }
