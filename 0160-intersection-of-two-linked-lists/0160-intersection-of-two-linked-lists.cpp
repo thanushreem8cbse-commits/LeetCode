@@ -9,19 +9,42 @@
 class Solution {
 public:
     ListNode *getIntersectionNode(ListNode *headA, ListNode *headB) {
-       map<ListNode*,int>mpp;
-       ListNode *temp=headA;
+       ListNode *temp=headA;int c1=0,c2=0;
        while(temp)
        {
-        mpp[temp]=1;
-        temp=temp->next;
+            c1++;
+            temp=temp->next;
        }
        temp=headB;
        while(temp)
        {
-        if(mpp.find(temp)!=mpp.end()) return temp;
+        c2++;
         temp=temp->next;
        }
-       return nullptr;
+        
+       if (c1>c2)
+       {
+        return collision(headA,headB,c1-c2);
+       }
+       else 
+        return collision(headB,headA,c2-c1);
+
+    }
+
+    ListNode *collision(ListNode *headA,ListNode *headB,int d)
+    {
+        ListNode *temp=headA;
+        while(d>0)
+        {
+            d--;
+            temp=temp->next;
+        }
+        ListNode *cur=headB;
+        while(temp!=cur)
+        {
+            temp=temp->next;
+            cur=cur->next;
+        }
+        return temp;
     }
 };
