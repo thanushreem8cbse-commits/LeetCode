@@ -10,21 +10,44 @@
  */
 class Solution {
 public:
+    ListNode *merge(ListNode *list1,ListNode *list2)
+    {
+        ListNode *dummy=new ListNode(-1);
+        ListNode *temp=dummy;
+        while(list1 && list2)
+        {
+            if(list1->val<=list2->val)
+            {
+                temp->next=list1;
+                list1=list1->next;
+            }
+            else 
+            {
+                temp->next=list2;
+                list2=list2->next;
+            }
+            temp=temp->next;
+        }
+        if(list1) temp->next=list1;
+        else temp->next=list2;
+
+        return dummy->next;
+    }
     ListNode* sortList(ListNode* head) {
-        vector<int>ans;
-        ListNode *temp=head;
-        while(temp)
-        {
-            ans.push_back(temp->val);
-            temp=temp->next;
-        }
-        temp=head;
-        sort(ans.begin(),ans.end());
-        for(auto it:ans)
-        {
-            temp->val=it;
-            temp=temp->next;
-        }
-        return head;
+        if(head==nullptr || head->next==nullptr) return head;
+
+       ListNode *slow=head,*fast=head->next;
+       while(fast!=nullptr && fast->next!=nullptr)
+       {
+        slow=slow->next;
+        fast=fast->next->next;
+       }
+       ListNode *second=slow->next;
+       slow->next=nullptr;
+       ListNode *right=sortList(head);
+       ListNode *left=sortList(second);
+       head=merge(left,right);
+       return head;
+
     }
 };
