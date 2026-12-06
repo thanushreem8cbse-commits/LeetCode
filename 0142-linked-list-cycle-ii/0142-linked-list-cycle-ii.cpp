@@ -9,15 +9,25 @@
 class Solution {
 public:
     ListNode *detectCycle(ListNode *head) {
-        map<ListNode *,int>mpp;
-        ListNode *temp=head;
-        while(temp)
+        if (head==nullptr || head->next==nullptr) return nullptr;
+        ListNode *slow=head,*fast=head;
+        
+        while(fast!=nullptr && fast->next!=nullptr)
         {
-            mpp[temp]+=1;
-            if(mpp[temp]==2) return temp;
-            temp=temp->next;
+            slow=slow->next;
+            fast=fast->next->next;
+            if(slow==fast){
+                 break;}
+        }
+
+        if(fast==nullptr || fast->next==nullptr) return nullptr;
+        slow=head;
+        while(slow!=fast)
+        {
+            slow=slow->next;
+            fast=fast->next;
         }
         
-        return nullptr;
+       return slow;
     }
 };
