@@ -9,17 +9,16 @@
 class Solution {
 public:
     bool hasCycle(ListNode *head) {
-     
-     if(head==nullptr || head->next==nullptr) return false;
+        if (head==nullptr || head->next==nullptr) return false;
+        ListNode *slow=head,*fast=head;
+        while(fast!=nullptr && fast->next!=nullptr)
+        {
+            slow=slow->next;
+            fast=fast->next->next;
 
-     map<ListNode*,int>mpp;
-     ListNode *temp=head;
-     while(temp)
-     {
-        mpp[temp]+=1;
-        if(mpp[temp]==2) return true;
-        temp=temp->next;
-     }
+            if(slow==fast) return true;
+        }
+       
     
     return false;
     }
