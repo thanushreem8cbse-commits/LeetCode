@@ -14,20 +14,18 @@ public:
         if (head==nullptr || head->next==nullptr) return head;
 
         ListNode *dummy=new ListNode(-1);
-        ListNode *cur=dummy,*temp=head->next,*prev=head;
-        cur->next=head;
-        while(temp!=nullptr)
-        {   
-            ListNode *nxt=temp->next; 
-           cur->next=temp;
-           temp->next=prev;
-           prev->next=nxt;
-           cur=prev;
-           prev=nxt;
-           if(prev!=nullptr)
-            {temp=prev->next;}
-            else
-            temp=nullptr;
+        dummy->next=head;
+        ListNode *prev=dummy;
+        while(prev->next!=nullptr && prev->next->next!=nullptr)
+        {
+            ListNode *first=prev->next;
+            ListNode *second=first->next;
+
+            first->next=second->next;
+            second->next=first;
+            prev->next=second;
+
+            prev=first;
         }
 
         return dummy->next;
