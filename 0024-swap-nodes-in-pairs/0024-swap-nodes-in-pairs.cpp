@@ -13,21 +13,14 @@ public:
     ListNode* swapPairs(ListNode* head) {
         if (head==nullptr || head->next==nullptr) return head;
 
-        ListNode *dummy=new ListNode(-1);
-        dummy->next=head;
-        ListNode *prev=dummy;
-        while(prev->next!=nullptr && prev->next->next!=nullptr)
-        {
-            ListNode *first=prev->next;
-            ListNode *second=first->next;
+        ListNode*first=head;
+        ListNode*second=head->next;
 
-            first->next=second->next;
-            second->next=first;
-            prev->next=second;
+        first->next=swapPairs(second->next);
 
-            prev=first;
-        }
+        second->next=first;
 
-        return dummy->next;
+        return second;
+
     }
 };
